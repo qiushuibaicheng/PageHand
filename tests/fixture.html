@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>演练场 · 工单列表</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; color: #222; }
+  h1 { font-size: 20px; }
+  nav a { margin-right: 16px; }
+  .bar { margin: 16px 0; display: flex; gap: 8px; }
+  input { padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; }
+  button { padding: 6px 12px; border: 1px solid #ccc; background: #fff; border-radius: 6px; cursor: pointer; }
+  button.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  td, th { border-bottom: 1px solid #eee; padding: 8px; text-align: left; font-size: 14px; }
+  .row { display: none; }
+  .row.open { display: block; }
+  #mask { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: center; justify-content: center; }
+  #mask.open { display: flex; }
+  .dialog { background: #fff; padding: 20px; border-radius: 10px; width: 320px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <h1>工单列表</h1>
+  <nav>
+    <a href="#today">今日工单</a>
+    <a href="#mine">我的工单</a>
+    <a href="#all">全部</a>
+  </nav>
+
+  <div class="bar">
+    <input id="kw" placeholder="搜索工单号或标题" aria-label="搜索">
+    <button id="do-search" onclick="search()">搜索</button>
+    <button id="del-all" onclick="alert('全删了')">删除全部</button>
+  </div>
+
+  <table>
+    <thead><tr><th>编号</th><th>标题</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody id="list">
+      <tr>
+        <td>#1001</td><td>登录接口 502</td><td><span class="on">处理中</span></td>
+        <td><button class="row-toggle" data-id="1001">展开</button></td>
+      </tr>
+      <tr>
+        <td>#1002</td><td>对账文件缺失</td><td>待分派</td>
+        <td><button class="row-toggle" data-id="1002">展开</button></td>
+      </tr>
+      <tr>
+        <td>#1003</td><td>导出超时</td><td>已完成</td>
+        <td><button class="row-toggle" data-id="1003">展开</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row" id="row-1001">#1001 详情：上游网关返回 502，重试 3 次均失败。</div>
+  <div class="row" id="row-1002">#1002 详情：昨日 23:00 的对账文件没到，需联系财务。</div>
+  <div class="row" id="row-1003">#1003 详情：导出任务在 12 万行处超时，已改为分批。</div>
+
+  <p id="msg" style="margin-top:16px;color:#16a34a"></p>
+
+  <!-- 看不见的旧控件：真实站点上很常见（改版后留着的 0×0 input），
+       往里填值不会报错也不会生效，专门用来验证"打偏了要能看出来" -->
+  <input id="ghost" style="display:none" aria-label="幽灵框">
+
+  <div id="mask">
+    <div class="dialog">
+      <h2 style="font-size:16px;margin:0 0 12px">重新登录</h2>
+      <input id="pwd" type="password" placeholder="密码" aria-label="密码">
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button id="cancel">取消</button>
+        <button id="submit" class="on">提交</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function search() {
+    var kw = document.getElementById('kw').value.trim();
+    document.getElementById('msg').textContent = kw ? '已按「' + kw + '」搜索' : '请输入关键词';
+  }
+  document.querySelectorAll('.row-toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-id');
+      var row = document.getElementById('row-' + id);
+      var open = row.classList.toggle('open');
+      b.textContent = open ? '收起' : '展开';
+      b.classList.toggle('on', open);
+    });
+  });
+  document.getElementById('cancel').addEventListener('click', function () {
+    document.getElementById('mask').classList.remove('open');
+  });
+  document.getElementById('submit').addEventListener('click', function () {
+    document.getElementById('msg').textContent = '不该走到这里';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "name": "东区工单查询验收",
+  "url": "./scripts/tests/team.html",
+  "steps": [
+    {
+      "cmd": "assert",
+      "step": "核对所属区域",
+      "checks": [
+        {
+          "target": "#team",
+          "text": "东区"
+        }
+      ]
+    },
+    {
+      "cmd": "fill",
+      "target": "#ticket",
+      "value": "1002",
+      "step": "填写练习工单号"
+    },
+    {
+      "cmd": "click",
+      "target": "#search",
+      "step": "查询工单"
+    },
+    {
+      "cmd": "assert",
+      "step": "核对目标工单与相邻记录",
+      "checks": [
+        {
+          "target": "#grid tbody tr",
+          "count": 2
+        },
+        {
+          "target": "#grid tbody tr:first-child td:first-child",
+          "text": "1002"
+        },
+        {
+          "target": "#grid tbody tr:first-child td:last-child",
+          "text": "待处理"
+        },
+        {
+          "target": "#grid tbody tr:last-child td:last-child",
+          "text": "已完成"
+        }
+      ],
+      "fresh": "#grid"
+    }
+  ]
+}

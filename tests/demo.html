@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工单查询 · PageHand 离线演示</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff4f5;color:#152e41;font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
+main{width:min(100% - 44px,920px);margin:38px auto}
+header,.row,section,aside,.brand{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;margin-bottom:25px;font-size:13px}
+.brand{font-weight:700;letter-spacing:.04em}
+.brand b{width:28px;height:28px;background:#116e66;border-radius:8px;text-align:center;line-height:28px;color:white;font-size:19px}
+small{font-size:12px;color:#166459;background:#d9ebe8;border-radius:7px;padding:4px 11px}
+h1,h2,p{margin:0}
+h1{font-size:27px;letter-spacing:.02em}
+h2{font-size:17px}
+p{margin-top:6px;color:#596d7d;font-size:14px}
+section,aside{align-items:stretch;background:white;border:1px solid #dbe6e8;border-radius:14px;margin:18px 0;padding:25px}
+section{flex-direction:column;gap:17px}
+aside{gap:30px;flex-wrap:wrap}
+aside div{flex:1;min-width:235px}
+button,input{font:inherit;border-radius:8px;padding:8px 17px}
+input{min-width:0;flex:1;border:1px solid #c5d4dc}
+button{cursor:pointer;color:white;background:#116e66;border:1px solid #116e66;font-weight:600}
+aside button{color:#116e66;background:white;margin-top:15px}
+button:hover{filter:brightness(.92)}
+output{display:block;color:#116e66;font-weight:500;font-size:14px;overflow-wrap:anywhere}
+#result{background:#f0f7f6;padding:12px 16px;border-radius:8px}
+#files{margin-top:8px}
+footer{font-size:13px;color:#607680}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><b>P</b>PageHand</div><small id="team">本地演示 · 独立练习身份 · 无需联网</small></header>
+<h1>工单查询</h1>
+<p>点「录制示范」，输入 1001 并查询，再点「停止录制」。点保存提示或「示范库」，换成 1002 回放。</p>
+<section>
+<div class="row"><input aria-label="工单号" id="ticket" placeholder="试试 1001、1002 或 1003" autocomplete="off"><button id="search">查询</button></div>
+<output id="result">等待查询</output>
+</section>
+<aside>
+<div><h2>选择附件</h2><p>仅在页面显示文件名，不发送任何文件。</p>
+<input type="file" id="attachments" multiple hidden>
+<button id="choose">选择文件</button><output id="files"></output></div>
+<div><h2>下载报表</h2><p>生成包含三条示例工单的 CSV 文件。</p><button id="export">导出报表</button></div>
+</aside>
+<footer>复用成功时应看到「1002 · 打印机安装 · 已完成」。也可以点「恢复自动化」，让 AI 在当前身份下预览并复用。</footer>
+</main>
+<script>
+const records=[["1001","显示器更换","处理中"],["1002","打印机安装","已完成"],["1003","门禁申请","待处理"]];
+const $=id=>document.getElementById(id);
+$("search").onclick=()=>{
+ const match=records.find(row=>row[0]===$("ticket").value.trim());
+ $("result").textContent=match?match.join("　·　"):"未找到该工单";
+};
+$("choose").onclick=()=>$("attachments").click();
+$("attachments").onchange=()=>{ $("files").textContent=Array.from($("attachments").files,f=>f.name).join("、"); };
+$("export").onclick=()=>{
+ const csv="\uFEFF工单号,事项,状态\r\n"+records.map(row=>row.join(",")).join("\r\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ a.download="工单报表.csv";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+</script>
+</body>
+</html>

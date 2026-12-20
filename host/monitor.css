@@ -1,0 +1,47 @@
+#quick-hold{width:auto;padding:0 10px;font:600 12px "Microsoft YaHei UI",sans-serif;color:#126257;border:1px solid #b2d5ce}
+#quick-hold:hover{background:#e4f3ef}
+#progress.live:not(.warn){background:#e1efff;color:#20528c}
+#progress[aria-expanded=true]{box-shadow:inset 0 0 0 1px currentColor}
+#live-task{--accent:#1760a2;--wash:#e6f1ff;user-select:text;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+#live-task.attention{--accent:#914712;--wash:#ffefd9}
+#live-task.complete{--accent:#096e5e;--wash:#dbf3e9}
+#body .live-summary,#live-steps{background:#fff;border-radius:14px;border:1px solid #d9e4eb;padding:15px 16px}
+#live-task .live-top,#live-task .live-meter,#live-task .live-controls{display:flex;gap:7px;align-items:center;justify-content:space-between}
+.live-top{font-size:12px;color:#557081;font-variant-numeric:tabular-nums}
+#live-state{border-radius:10px;background:var(--wash);padding:3px 9px;color:var(--accent);font-weight:600}
+#live-state:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:currentColor}
+#body #live-goal{font-size:18px;line-height:1.4;margin:14px 0 7px}
+#body #live-focus{font-size:13px;font-weight:500;color:#354f61;margin:5px 0 15px}
+.live-meter{color:#536b7d;font-size:12px;font-variant-numeric:tabular-nums}
+#live-pct{color:var(--accent);font-size:15px}
+#live-bar{display:block;width:100%;border:0;height:6px;margin:6px 0 0;appearance:none}
+#live-bar::-webkit-progress-bar{border-radius:5px;background:#e5edf0}
+#live-bar::-webkit-progress-value{background:var(--accent);border-radius:5px}
+#live-counts{margin:17px 0 0;display:grid;grid-template-columns:repeat(4,1fr);color:#506b7a;text-align:center}
+#live-counts span+span{border-left:1px solid #e4eaef}
+#live-counts b{display:block;font-weight:600;font-size:18px;line-height:1.2;color:#16394d}
+#live-task small{font-size:12px;color:#597083}
+#live-counts .warn-count :is(b,small){color:#974713}
+#live-task .live-controls{margin:13px 0 9px;position:sticky;top:53px;background:#f4f7f9;z-index:1;padding-block:3px}
+#body #live-task .live-controls button{flex:1 1 auto;white-space:nowrap;min-height:36px;padding-inline:8px}
+#body #task-hold{background:#106e62;border-color:#106e62;color:white}
+#body #task-hold:hover{background:#075a51}
+#body #task-stop{color:#a03837}
+#body #task-stop:hover{background:#fff1ed}
+#live-tip{font-size:12px;margin:9px 1px 13px;color:#566e7d}
+#live-task.attention #live-tip{color:#894012}
+#live-steps{margin:13px 0 9px}
+.live-label{color:#142f43;font-size:14px;font-weight:600;margin-bottom:7px}
+.live-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:6px;padding:9px 0}
+.live-row+.live-row{border-top:1px solid #e7eef2}
+.live-row i{font:600 13px/19px "Segoe UI",sans-serif;text-align:center;border-radius:50%}
+.live-row.done i{color:#096c5c;background:#dff4ee}
+.live-row.next{color:#647d8d}
+.live-row.current,#live-task .live-row.current small{color:var(--accent);font-weight:600}
+.live-row.current i{background:var(--wash);font-size:11px}
+.live-row.error,#live-task .live-row.error small{color:#9a4510}
+.live-row.error i{background:#ffedd1}
+#live-task .live-foot{margin-top:19px;padding-top:12px;border-top:1px solid #d7e3ea}
+#live-task .live-foot small{display:block;margin-top:8px}
+#body #task-effects{font-weight:500;font-size:12px}
+@media(max-width:730px){#progress{max-width:27vw}#quick-hold{padding:0 6px}#knowledge{padding:0 7px}#address{margin-left:0}}

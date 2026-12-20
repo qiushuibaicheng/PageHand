@@ -1,0 +1,59 @@
+{
+  "schema": "pagehand.knowledge/1",
+  "kind": "task",
+  "name": "东区进度示例",
+  "tags": [
+    "查工单",
+    "派单进度",
+    "查单",
+    "工单状态"
+  ],
+  "route": "sample:team",
+  "controls": [
+    {
+      "kind": "field",
+      "label": "工单号",
+      "tag": "input",
+      "type": "text",
+      "target": "#ticket",
+      "blocked": false
+    },
+    {
+      "kind": "button",
+      "label": "查询",
+      "tag": "button",
+      "type": "button",
+      "target": "#search",
+      "blocked": false
+    }
+  ],
+  "inputs": [
+    {
+      "field": "工单号",
+      "index": 0
+    }
+  ],
+  "button": 1,
+  "rules": {
+    "scope": "#team",
+    "equals": "东区",
+    "root": "#grid",
+    "format": "table",
+    "key": "工单号",
+    "id": "工单号",
+    "columns": [
+      "工单号",
+      "事项",
+      "状态"
+    ],
+    "empty": "未找到记录",
+    "constraints": {
+      "工单号": {
+        "type": "digits",
+        "min": 4,
+        "max": 4,
+        "options": []
+      }
+    }
+  }
+}

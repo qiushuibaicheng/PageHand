@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工单中心 · 团队交接练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#172f43;font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
+main{width:min(1040px,93vw);margin:34px auto}header,.bar,section{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-bottom:1px solid #d9e3e9;padding-bottom:16px}b{color:#086558}small{font-size:13px;color:#536c7d}
+h1{font-size:28px;margin:28px 0 0}p{margin:4px 0 14px;color:#4a6375}section{display:grid;grid-template-columns:1.65fr 1fr;align-items:start;gap:22px;margin-top:24px}
+article,aside{padding:24px;background:white;border:1px solid #dce6ec;border-radius:14px;min-width:0}h2{font-size:17px;margin:0 0 15px}
+button,input{font:inherit;padding:8px 14px;border-radius:9px;border:1px solid #bacdd9}button{color:white;cursor:pointer;background:#116e66;border-color:#116e66;white-space:nowrap}
+input{width:100%;min-width:0}button:hover{filter:brightness(.92)}header button{font-size:13px;color:#096654;background:#fff;border-color:#b5d7d0;padding:4px 10px}
+table{width:100%;border-spacing:0;margin:22px 0 14px;text-align:left}td,th{padding:14px 12px;border-bottom:1px solid #e7eef1}th{font-weight:500;color:#48647a;background:#edf4f6}
+td[colspan]{text-align:center;padding:35px 0;color:#697e8c}ol{padding-left:20px;margin:0}li{margin:0 0 16px}li::marker{color:#116e66;font-weight:700}
+footer{border-top:1px solid #dfe7ec;padding-top:14px;color:#526a76;font-size:13px}code{color:#116e66}
+@media(max-width:840px){section{grid-template-columns:1fr}header{flex-wrap:wrap}}
+</style></head>
+<body><main>
+<header><b>PageHand　 /　 服务台</b><small>本地练习 · 全部为虚构数据</small><div class="bar"><strong id="team">东区</strong><button id="switch">切换区域</button></div></header>
+<h1>工单查询</h1><p>两位同事可以共用一份查询规则，各自输入编号并保留自己的结果。</p>
+<section><article>
+<h2>按工单号查进度</h2>
+<div class="bar"><input id="ticket" aria-label="工单号" placeholder="试试 1001、1002 或 0017" autocomplete="off"><button id="search" type="button">查询</button></div>
+<table id="grid"><thead><tr><th>工单号</th><th>事项</th><th>状态</th></tr></thead><tbody><tr><td colspan="3">等待查询</td></tr></tbody></table>
+<small>结果可能带相关工单。查 1002 时应读到「待处理」，下方 9001 的「已完成」属于另一条记录。</small>
+</article><aside>
+<h2>复用同事的任务</h2><p>在 <code>member.cmd</code> 里点「知识库」→「导入文件」，选随包的 <code>team-sample.json</code>，核对并启用。</p>
+<h2>自己教一遍</h2><ol>
+<li>在 <code>team.cmd</code> 窗口点「录制示范」，输入 1001，点「查询」再停止录制。</li>
+<li>打开「知识库」选「从示范创建」，填写任务名和别名。检查东区和结果列，保存后导出。</li>
+<li>打开 <code>member.cmd</code>，在「知识库」导入文件，审查并启用。先试 1 条，再到「批次记录」续跑。</li>
+</ol>
+<footer>用 <code>team-list.csv</code> 练习。20 项中有 1 项重复、1 项无记录、1 项同号冲突和 1 项编号不符。</footer>
+</aside></section></main>
+<script>
+const $=q=>document.querySelector(q);
+const team=$("#team"),ticket=$("#ticket"),body=$("#grid tbody");
+let count=0;
+function show(rows){
+  body.replaceChildren(...rows.map(row=>{
+    const tr=document.createElement("tr");
+    for(const text of row){const td=tr.insertCell();td.textContent=text;if(row.length===1)td.colSpan=3;}
+    return tr;
+  }));
+}
+$("#switch").onclick=()=>{team.textContent=team.textContent==="东区"?"西区":"东区";show([["等待查询"]]);};
+$("#search").onclick=()=>{
+  count++;
+  const id=ticket.value.trim();
+  const entries={"1001":["更换显示器","处理中"],"1002":["安装打印机","待处理"],"0017":["会议室投屏","已完成"]};
+  if(id==="8888")return show([[id,"领取门卡","处理中"],[id,"补办门卡","已完成"]]);
+  if(id==="7777")return show([["9001","硬盘扩容","已完成"]]);
+  const item=Object.hasOwn(entries,id)?entries[id]:/^10(0[3-9]|1[0-5])$/.test(id)?["设备巡检 "+id.slice(2),+id%2?"已完成":"处理中"]:null;
+  if(!item)return show([["未找到记录"]]);
+  const rows=[[id,...item]];
+  if(id==="1002")rows.push(["9001","硬盘扩容","已完成"]);
+  show(rows);
+};
+</script></body></html>

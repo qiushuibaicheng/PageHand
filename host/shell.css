@@ -1,0 +1,78 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #33475b; background: white; font: 13px "Segoe UI", "Microsoft YaHei UI", sans-serif; user-select: none; overflow: hidden }
+header, nav, form, #tabs, .tab, #profile { display: flex; align-items: center }
+header { height: 40px; padding: 6px 14px 0 12px; gap: 8px; background: #e7edf3 }
+button, #brand { display: grid; flex-shrink: 0; place-items: center; width: 30px; height: 30px; padding: 0; border: none; border-radius: 8px; color: inherit; background: transparent; cursor: pointer }
+button[hidden] { display: none }
+button:disabled { opacity: .32; cursor: default }
+button:enabled:hover { background: #20365410 }
+button:focus-visible, .tab:focus-visible { outline: 2px solid #168179; outline-offset: -2px }
+svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round }
+#brand { width: 24px; height: 24px; margin: 0 6px 5px 0; background: #116e66; color: white; cursor: default }
+#brand svg { width: 21px; height: 21px }
+#new, #profile { margin-bottom: 5px }
+#profile { margin-left: 6px; color: #486070; font-size: 12px; gap: 7px; max-width: 16vw; overflow: hidden; white-space: nowrap }
+#profile::before { content: ""; flex: none; height: 7px; width: 7px; border-radius: 50%; background: #168179 }
+#tabs { height: 34px; overflow: auto hidden; scrollbar-width: none; gap: 3px }
+.tab { flex: 0 1 212px; width: 212px; min-width: 82px; height: 34px; padding: 0 6px 0 12px; gap: 9px; border-radius: 10px 10px 0 0; cursor: pointer }
+.tab:hover { background: #ffffff70 }
+.tab[aria-selected=true] { color: #102e42; background: white; font-weight: 500 }
+.tab::before { content: ""; flex: none; width: 9px; height: 11px; border: 1.5px solid #7c8f9d; border-radius: 3px }
+.tab[aria-selected=true]::before { border-color: #157b71; background: #d5f1eb }
+.tab.loading::before { width: 10px; height: 10px; border-radius: 50%; border-right-color: transparent; animation: spin .8s linear infinite }
+#tools { margin: 0 0 5px auto; display: flex; gap: 6px; align-items: center; flex-shrink: 0 }
+#tools button { font: inherit; border-radius: 7px; background: #f7fbff; width: auto; padding: 0 10px; height: 26px; color: #116e66 }
+#tools button:hover { box-shadow: 0 0 0 1px #17766f66 }
+#tools #record[aria-pressed=true] { background: #a52d43; color: white }
+#tools #resume { background: #116e66; color: white }
+#notice { color: #775333; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 24vw }
+@media (max-width: 920px) { #profile { display: none } }
+@keyframes spin { to { transform: rotate(360deg) } }
+.tab span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.tab button { width: 22px; height: 22px; font: 17px Arial; border-radius: 6px }
+nav { height: 46px; padding: 6px 12px 7px; gap: 4px; border-bottom: 1px solid #dbe1e7 }
+form { flex: 1; height: 32px; margin-left: 6px; padding: 0 1px 0 11px; gap: 9px; border-radius: 10px; background: #f0f4f7; color: #526b7b; border: 1px solid transparent }
+form:focus-within { border-color: #178578; background: white; box-shadow: 0 0 0 2px #17857820 }
+form > svg { width: 16px }
+input { flex: 1; min-width: 0; color: #213649; font: 14px "Segoe UI", sans-serif; border: 0; outline: none; background: transparent }
+input::selection { background: #c9ede6 }
+
+[hidden]{display:none!important}
+#tabs{min-width:0}
+#tools #notice,#progress{background:#d6ebe8;color:#095b53;font:500 12px "Microsoft YaHei UI",sans-serif;overflow:hidden;text-overflow:ellipsis;display:block;white-space:nowrap;border-radius:7px}
+#tools #notice{max-width:min(25vw,308px);padding:0 8px}
+#progress{width:auto;max-width:34vw;height:30px;padding:0 12px;margin-left:5px}
+#tools #notice.warn,#progress.warn,#warning{background:#fff1d9;color:#844510}
+#tools #cancel{color:#a53345}
+#panel{position:absolute;top:86px;bottom:0;right:0;width:380px;overflow:auto;background:#f4f7f9;box-shadow:inset 1px 0 #dce4eb;--ink:#132d40;color:#415669;line-height:1.55;scrollbar-width:thin}
+.heading,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.heading{position:sticky;top:0;background:#fff;padding:11px 18px;color:var(--ink);font-size:16px;border-bottom:1px solid #dee7ec;z-index:2}
+#dismiss{font-size:22px}
+#body{padding:16px 18px 30px;max-width:680px;margin:auto}
+#warning{padding:9px 14px}
+#body h3{font-size:15px;color:var(--ink);margin:18px 0 8px}
+#body h3:first-child{margin-top:0}
+#body p,dialog p{margin:8px 0 12px;font-size:13px;line-height:1.6;color:#556e80}
+#body .card{background:white;border:1px solid #d7e2e8;border-radius:12px;padding:13px;margin:10px 0;overflow-wrap:anywhere;user-select:text}
+#body .path,#origin{color:#506a7e;font-size:12px;overflow-wrap:anywhere;user-select:text}
+#body button,dialog button{font:inherit;display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:32px;height:auto;border:1px solid #cddbe2;background:white;color:#195267;border-radius:8px;padding:6px 11px;font-weight:600}
+#body button:hover,dialog button:hover{background:#e5f3f1}
+#body .primary,dialog .primary{background:#096b60;color:#fff;border-color:#096b60}
+#body .primary:hover,dialog .primary:hover{background:#09534b}
+#body .primary{width:100%;margin:9px 0}
+#body .line{padding:7px 0;gap:11px;border-bottom:1px solid #e7edf1;overflow-wrap:anywhere}
+#body .line:last-child{border:none}
+#body .line span:last-child{color:#0d7064;text-align:right}
+#body .line.manual span:last-child,.manual{color:#a24f0f}
+#body .actions{justify-content:flex-start;flex-wrap:wrap;margin:12px 0}
+#body label{display:block;font-weight:600;color:#2a4656;margin:12px 0 5px}
+#body input,#body select{font:inherit;background:white;border:1px solid #bdcfd9;height:37px;border-radius:7px;width:100%;padding:5px 8px}
+#body input:focus,#body select:focus{outline:2px solid #19887e}
+#body .tag,.badge{font-weight:600;color:#0c6b62;letter-spacing:.03em;font-size:12px}
+dialog{width:min(480px,92vw);border:none;box-shadow:0 8px 44px #203b5540;border-radius:14px;padding:22px;color:#1a3446;overflow:auto}
+dialog::backdrop{background:#223e5270}
+dialog h2{margin:7px 0}
+dialog blockquote{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32vh;overflow:auto;margin:16px 0;padding:14px;background:#f2f6f7;border-left:3px solid #167b70;user-select:text}
+dialog .actions{justify-content:flex-end}
+@media(max-width:919px){#panel{width:100%}header{gap:4px;padding-left:7px;padding-right:7px}#tools{gap:4px}#tools button{padding:0 7px}}
+@media(max-width:690px){#brand{display:none}#tools button{font-size:12px;padding:0 5px}#tools #notice{max-width:115px}#progress{max-width:30vw}}

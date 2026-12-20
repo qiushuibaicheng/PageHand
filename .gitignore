@@ -1,0 +1,25 @@
+# Local dependencies and generated skill / portable distribution
+node_modules/
+/skill/pagehand/scripts/
+/skill/pagehand/tools/
+/.tmp/
+*.zip
+
+# PageHand state, local reports and secrets
+profiles/
+runtime/
+shots/
+downloads/
+shares/
+reports/
+.pagehand/
+.env
+.env.*
+.npmrc
+*.log
+*.tmp-*
+*.local.json
+
+# OS metadata
+.DS_Store
+Thumbs.db

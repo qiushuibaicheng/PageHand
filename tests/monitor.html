@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工单服务台 · 实时任务练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#193547;font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
+main{width:min(720px,92%);margin:28px auto}header,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #d3e1e8;padding:0 0 17px;margin-bottom:23px}header b{color:#0a675e}
+p,small{color:#58707f}p{margin:5px 0 22px}small{font-size:13px}
+h1,h2{margin:0}h1{font-size:25px}h2{font-size:16px}
+article{padding:21px 24px;background:white;border:1px solid #d6e2e9;border-radius:14px;margin:13px 0}
+button,input{font:inherit;padding:7px 15px;border:1px solid #adbfca;border-radius:8px}
+input{flex:1;min-width:0}button{background:#0e6d63;border-color:#0e6d63;color:white;cursor:pointer;white-space:nowrap}
+button:disabled{background:#e4ebee;color:#71858e;cursor:default;border-color:#e4ebee}
+.row{margin-top:15px}.bar{padding:13px 0;flex-wrap:wrap;border-bottom:1px solid #edf1f4}.bar:last-child{border:0;padding-bottom:2px}
+.bar b{font-size:14px}output{color:#225e68}#status{color:#9b5815}
+footer{padding:13px 3px 30px;font-size:13px;color:#58707f}
+#summary{background:#e1f2ec;color:#0b584d;border-radius:10px;padding:14px 18px;font-weight:600}
+#summary:empty{display:none}
+@media(max-width:650px){.row{flex-wrap:wrap}main{margin-top:18px}article{padding:16px}header{flex-wrap:wrap}}
+</style></head>
+<body>
+<main>
+<header><b>PageHand　/　东区工单台</b><small>离线练习　·　虚构业务数据</small></header>
+<h1>查看处理进度</h1>
+<p>点地址栏旁的进度可以展开或收起任务。想试试接管？先暂停，再选「继续执行」或「人工接管」。</p>
+<article>
+<h2>工单查询</h2>
+<div class="row"><input id="ticket" aria-label="工单号" autocomplete="off" placeholder="请输入工单号"><button id="lookup">查询</button></div>
+<div class="bar"><b>工单信息</b><output id="result">尚未查询</output></div>
+<div class="bar"><button id="history" disabled>查看处理记录</button><output id="log">等待工单信息</output></div>
+<div class="bar"><button id="report" disabled>生成本地摘要</button><output id="status" aria-live="polite">等待操作</output></div>
+</article>
+<div id="summary"></div>
+<footer>只有这个练习页会模拟约 3 秒的业务响应。暂停时已发出的请求仍可能返回。重新体验可再次运行 monitor.cmd。</footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const write=(where,id,text)=>{const item=document.createElement("span");item.id=id;item.textContent=text;get(where).replaceChildren(item);};
+get("lookup").onclick=()=>{
+  get("lookup").disabled=true;
+  const id=get("ticket").value.trim();
+  get("status").textContent="正在查询工单…";
+  setTimeout(()=>{
+    if(id!=="1002"){get("result").textContent="未找到记录";get("lookup").disabled=false;get("status").textContent="请重新输入 1002";return;}
+    write("result","found","1002　·　安装打印机　·　待处理");get("history").disabled=false;get("status").textContent="已返回工单";
+  },3200);
+};
+get("history").onclick=()=>{
+  get("history").disabled=true;get("status").textContent="正在读取处理记录…";
+  setTimeout(()=>{write("log","arrived","服务台已登记，等待指派");get("report").disabled=false;get("status").textContent="已返回处理记录";},3200);
+};
+get("report").onclick=()=>{
+  get("report").disabled=true;get("status").textContent="正在整理…";
+  setTimeout(()=>{
+    get("summary").textContent="东区工单 1002　·　安装打印机　·　待处理，等待指派";
+    get("status").textContent="摘要已生成";
+  },2800);
+};
+</script></body></html>
