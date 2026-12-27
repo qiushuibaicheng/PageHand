@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>欢迎使用 PageHand</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#123b36;--green:#086e5d;--muted:#4b6661}
+body{
+  margin:0;min-height:100vh;display:flex;color:var(--ink);
+  background:radial-gradient(ellipse at 84% 44%,#effbf6,transparent 50%),#fff;
+  font:16px/1.8 "Segoe UI","Microsoft YaHei UI",sans-serif;
+}
+main{width:min(1016px,88%);margin:auto;padding:clamp(24px,6vh,80px) 0}
+header{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:22px}
+h1,h2,p,blockquote{margin:0}
+svg{display:block;flex:none}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand,.primary,summary,nav,footer{display:flex;align-items:center}
+.brand{gap:10px;font-size:21px;font-weight:700;letter-spacing:-.5px}
+.brand .icon{width:32px;height:32px;border-radius:10px;background:#116e66;color:#fff;padding:4px;stroke-width:2.6}
+h1{font-size:clamp(30px,3.75vw,46px);line-height:1.38;letter-spacing:-.04em;margin:24px 0 16px}
+h1 span,strong{color:var(--green);white-space:nowrap}
+p,footer{color:var(--muted)}
+p{max-width:31em;text-wrap:balance}
+p+p{margin-top:9px}
+.art{width:100%;height:auto;pointer-events:none}
+section{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px 24px;
+  margin-top:clamp(18px,5vh,58px);padding:24px 28px;background:#eef9f4;border:1px solid #d3ebe2;border-radius:18px;
+}
+h2{font-size:17px;line-height:1.55}
+blockquote{margin-top:5px;color:#38635a;font-size:15px}
+blockquote span{color:var(--ink);user-select:all;cursor:text}
+a,summary{color:var(--green);font-weight:600;text-decoration:none;cursor:pointer}
+.primary{
+  gap:14px;background:var(--green);border-radius:10px;min-height:46px;padding:5px 20px;
+  color:white;font-size:15px;transition:background .16s;
+}
+.primary:hover{background:#075d4f}
+.primary .icon{width:18px}
+a:focus-visible,summary:focus-visible{outline:3px solid #2a8b77;outline-offset:4px}
+details{margin-top:12px;font-size:14px}
+summary{width:fit-content;gap:5px;list-style:none;padding-block:6px;border-radius:5px}
+summary::-webkit-details-marker{display:none}
+summary .icon{width:16px}
+details[open] summary .icon{transform:rotate(180deg)}
+nav{flex-wrap:wrap;gap:6px 26px;margin:2px 0 15px}
+nav a{padding:5px 0;text-decoration:underline;text-decoration-color:#a5cdc1;text-underline-offset:5px}
+nav a:hover,summary:hover{color:#053d34}
+footer{gap:8px;align-items:flex-start;margin-top:20px;border-top:1px solid #e0ece8;padding-top:18px;font-size:13px}
+footer span span{display:inline-block}
+footer .icon{margin-top:3px;width:17px;height:17px;color:var(--green)}
+@media(max-width:950px){
+  main{width:90%}
+  header{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:12px}
+  p{font-size:15px}
+  section{padding:20px}
+}
+@media(max-width:760px){
+  main{max-width:560px}
+  header{display:block}
+  .art{display:none}
+  h1{margin:18px 0 10px;font-size:clamp(25px,6vw,34px)}
+  p{max-width:none}
+  section{align-items:flex-start;flex-direction:column;margin-top:25px;padding:18px}
+  blockquote span{display:block;text-wrap:balance}
+  footer{margin-top:10px;padding-top:13px}
+}
+@media(max-height:610px){
+  main{padding-block:16px}
+  .art{max-height:210px}
+  h1{font-size:clamp(24px,4vw,34px);margin:10px 0}
+  p{font-size:14px;line-height:1.65}
+  p+p{margin-top:5px}
+  section{margin-top:18px;padding:14px 18px;gap:10px}
+  details,footer{margin-top:8px}
+  footer{padding-top:10px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="brand">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 19V5h7a5 5 0 0 1 0 10h-3m0-4h3"/></svg>
+        PageHand
+      </div>
+      <h1>你打开网页，<span>AI 接着做。</span></h1>
+      <p>在上方地址栏打开内网页面，点「交给 AI」。<br>回到已启用 PageHand 的 AI 对话里，说出你的目标。</p>
+      <p>你可以随时接手。常做的事，点工具栏的<strong>「教 AI」</strong>演示一遍。</p>
+    </div>
+    <svg class="art" aria-hidden="true" viewBox="0 0 420 310" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <radialGradient id="glow">
+          <stop stop-color="#94ecc7" stop-opacity=".72"/>
+          <stop offset="1" stop-color="#c2f6de" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ticket" x2=".67" y2="1">
+          <stop stop-color="#fff"/><stop offset="1" stop-color="#f5fffa"/>
+        </linearGradient>
+        <linearGradient id="mint" x2=".55" y2="1">
+          <stop stop-color="#59dfae"/><stop offset="1" stop-color="#009273"/>
+        </linearGradient>
+        <filter id="shade" x="-50%" y="-50%" width="200%" height="220%">
+          <feDropShadow dx="2" dy="11" stdDeviation="12" flood-color="#146656" flood-opacity=".16"/>
+        </filter>
+        <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="1.2" fill="#61bd9e" opacity=".36"/>
+        </pattern>
+      </defs>
+      <ellipse fill="url(#glow)" cx="220" cy="163" rx="200" ry="154"/>
+      <rect x="75" y="17" width="271" height="266" rx="93" fill="url(#dots)"/>
+      <path d="M75 95C24 139 34 217 104 235M321 83C413 72 401 185 327 216" stroke="#68bda3" stroke-width="2" stroke-dasharray="2 7"/>
+      <g filter="url(#shade)" transform="rotate(-8 208 152)">
+        <rect x="111" y="67" width="204" height="179" rx="22" fill="#b9edd7" stroke="#9de0c7"/>
+        <rect x="101" y="57" width="204" height="179" rx="22" fill="url(#ticket)" stroke="#a2d6c4" stroke-width="1.5"/>
+        <circle cx="133" cy="87" r="6" fill="#129174"/>
+        <path d="M150 87H210M128 130H249M128 151H228" stroke="#c5e7da" stroke-width="9"/>
+        <path d="M102 108H304" stroke="#d5eee3"/>
+        <path d="M128 130H200" stroke="#76c7ae" stroke-width="9"/>
+        <rect x="124" y="181" width="77" height="30" rx="15" fill="#d4f4e6"/>
+        <path d="M139 196H185" stroke="#4fae95" stroke-width="7"/>
+      </g>
+      <g filter="url(#shade)">
+        <circle cx="297" cy="82" r="40" fill="url(#mint)" stroke="#fff" stroke-width="4"/>
+        <path d="M280 82L292 94L314 70" stroke="#fff" stroke-width="7"/>
+        <path d="M70 47L126 82L101 87L114 111L99 119L86 95L70 112Z" stroke="#087461" fill="white" stroke-width="3"/>
+        <path d="M265 171L341 206L311 215L331 245L311 258L291 226L272 251Z" stroke="white" fill="#124a40" stroke-width="4"/>
+      </g>
+      <path d="M250 177L238 174M269 156L267 145M257 162L247 152" stroke="#08a580" stroke-width="3"/>
+      <path d="M367 137V153M359 145H375M143 255V267M137 261H149" stroke="#53c5a0" stroke-width="2.5"/>
+    </svg>
+  </header>
+
+  <section aria-labelledby="practice">
+    <div>
+      <h2 id="practice">先用虚构工单试试</h2>
+      <blockquote>打开练习后，点「交给 AI」，再对 AI 说<span>「用 PageHand 查一下 1001 号工单的进度。」</span></blockquote>
+    </div>
+    <a class="primary" href="demo.html">打开工单练习
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>
+    </a>
+  </section>
+  <details>
+    <summary>更多离线练习<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9L12 16L19 9"/></svg></summary>
+    <nav aria-label="更多离线练习">
+      <a href="handoff.html">跨标签交接</a>
+      <a href="monitor.html">查看任务进度</a>
+      <a href="team.html">复用同事的查询</a>
+    </nav>
+  </details>
+  <footer>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L20 5V11C20 16 16 20 12 22C8 20 4 16 4 11V5ZM8.5 12L11 14.5L15.5 9"/></svg>
+    <span><span>全信任模式仅限隔离内网。</span><span>登录与确认请亲自处理。</span><span>操作摘要默认明文保存在本机。</span></span>
+  </footer>
+</main>
+</body>
+</html>

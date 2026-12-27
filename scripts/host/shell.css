@@ -1,0 +1,88 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #33475b; background: white; font: 13px "Segoe UI", "Microsoft YaHei UI", sans-serif; user-select: none; overflow: hidden }
+header, nav, form, #tabs, .tab, #profile { display: flex; align-items: center }
+header { height: 40px; padding: 6px 14px 0 12px; gap: 8px; background: #e7edf3 }
+button, #brand { display: grid; flex-shrink: 0; place-items: center; width: 30px; height: 30px; padding: 0; border: none; border-radius: 8px; color: inherit; background: transparent; cursor: pointer }
+button[hidden] { display: none }
+button:disabled { opacity: .32; cursor: default }
+button:enabled:hover { background: #20365410 }
+button:focus-visible, .tab:focus-visible { outline: 2px solid #168179; outline-offset: -2px }
+svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round }
+#brand { width: 24px; height: 24px; margin: 0 6px 5px 0; background: #116e66; color: white; cursor: default }
+#brand svg { width: 21px; height: 21px }
+#new { margin-bottom: 5px }
+#tabs { height: 34px; overflow: auto hidden; scrollbar-width: none; gap: 3px }
+.tab { flex: 0 1 212px; width: 212px; min-width: 82px; height: 34px; padding: 0 6px 0 12px; gap: 9px; border-radius: 10px 10px 0 0; cursor: pointer }
+.tab:hover { background: #ffffff70 }
+.tab[aria-selected=true] { color: #102e42; background: white; font-weight: 500 }
+.tab::before { content: ""; flex: none; width: 9px; height: 11px; border: 1.5px solid #7c8f9d; border-radius: 3px }
+.tab[aria-selected=true]::before { border-color: #157b71; background: #d5f1eb }
+.tab.loading::before { width: 10px; height: 10px; border-radius: 50%; border-right-color: transparent; animation: spin .8s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+.tab span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.tab button { width: 22px; height: 22px; font: 17px Arial; border-radius: 6px }
+nav { height: 46px; padding: 6px 12px 7px; gap: 4px; border-bottom: 1px solid #dbe1e7 }
+form { flex: 1; height: 32px; margin-left: 6px; padding: 0 1px 0 11px; gap: 9px; border-radius: 10px; background: #f0f4f7; color: #526b7b; border: 1px solid transparent }
+form:focus-within { border-color: #178578; background: white; box-shadow: 0 0 0 2px #17857820 }
+form > svg { width: 16px }
+input { flex: 1; min-width: 0; color: #213649; font: 14px "Segoe UI", sans-serif; border: 0; outline: none; background: transparent }
+input::selection { background: #c9ede6 }
+#nav-error { overflow:auto; padding:14px 21px; background:#fff6e8; border-bottom:1px solid #edd8b9; color:#73431c; user-select:text; line-height:1.6 }
+#nav-error.side { margin-right:380px }
+@media(max-width:919px){ #nav-error.side { display:none } }
+#nav-reason { font-size:14px; margin-right:16px; overflow-wrap:anywhere }
+#nav-route { display:inline-block; font-size:12px; color:#745536 }
+#nav-hint { margin:6px 0 0; color:#5e4128 }
+#pinned, #full-trust { color:#894505; background:#ffebcb; padding:2px 7px; font-size:12px; border-radius:5px; white-space:nowrap }
+#full-trust { font-weight:600; cursor:help }
+#cert-review { position:absolute; inset:86px 0 0; background:#f4f8f8; padding:clamp(12px,5vh,50px) 20px; overflow:auto; user-select:text; color:#243c45; line-height:1.65; font-size:14px }
+#cert-review.side { right:380px }
+@media(max-width:919px){ #cert-review.side {display:none} }
+.cert-card { max-width:650px; margin:auto; border:1px solid #dae5e4; border-radius:18px; padding:clamp(18px,3vw,34px); background:white; box-shadow:0 5px 18px #12302908 }
+.cert-card>strong { color:#936021; font-size:13px; letter-spacing:.5px }
+.cert-card h2 { font-size:23px; margin:7px 0; color:#112f35 }
+.cert-card p { margin:6px 0 15px }
+.cert-card dl { display:grid; grid-template-columns:104px 1fr; gap:9px; background:#f2f6f6; border-radius:10px; padding:15px 18px; line-height:1.55 }
+.cert-card dt,.cert-card small,.cert-card code { color:#51666f }
+.cert-card dd { margin:0; font:600 14px/1.6 Consolas,monospace; overflow-wrap:anywhere }
+.cert-card #cert-hash { font-size:13px; word-break:break-all; user-select:all }
+.cert-card label { display:flex; align-items:center; gap:7px; font-weight:600; cursor:pointer }
+.cert-card input { flex:none; width:16px; height:16px; accent-color:#006f62 }
+.cert-card .actions { justify-content:flex-start; flex-wrap:wrap; margin:20px 0 12px }
+.cert-card button { width:auto; height:38px; font:600 14px "Microsoft YaHei UI",sans-serif; background:#eaf0f0; padding:0 16px }
+.cert-card #cert-accept { background:#086d60; color:white }
+.cert-card code { display:block; margin-top:4px; font-size:12px }
+
+[hidden]{display:none!important}
+#warning{background:#fff1d9;color:#844510}
+#panel{position:absolute;top:86px;bottom:0;right:0;width:380px;overflow:auto;background:#f4f7f9;box-shadow:inset 1px 0 #dce4eb;--ink:#132d40;color:#415669;line-height:1.55;scrollbar-width:thin}
+.heading,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.heading{position:sticky;top:0;background:#fff;padding:11px 18px;color:var(--ink);font-size:16px;border-bottom:1px solid #dee7ec;z-index:2}
+#dismiss{font-size:22px}
+#body{padding:16px 18px 30px;max-width:680px;margin:auto}
+#warning{padding:9px 14px}
+#body h3{font-size:15px;color:var(--ink);margin:18px 0 8px}
+#body h3:first-child{margin-top:0}
+#body p,dialog p{margin:8px 0 12px;font-size:13px;line-height:1.6;color:#556e80}
+#body .card{background:white;border:1px solid #d7e2e8;border-radius:12px;padding:13px;margin:10px 0;overflow-wrap:anywhere;user-select:text}
+#body .path,#origin{color:#506a7e;font-size:12px;overflow-wrap:anywhere;user-select:text}
+#body button,dialog button{font:inherit;display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:32px;height:auto;border:1px solid #cddbe2;background:white;color:#195267;border-radius:8px;padding:6px 11px;font-weight:600}
+#body button:hover,dialog button:hover{background:#e5f3f1}
+#body .primary,dialog .primary{background:#096b60;color:#fff;border-color:#096b60}
+#body .primary:hover,dialog .primary:hover{background:#09534b}
+#body .primary{width:100%;margin:9px 0}
+#body .line{padding:7px 0;gap:11px;border-bottom:1px solid #e7edf1;overflow-wrap:anywhere}
+#body .line:last-child{border:none}
+#body .line span:last-child{color:#0d7064;text-align:right}
+#body .line.manual span:last-child,.manual{color:#a24f0f}
+#body .actions{justify-content:flex-start;flex-wrap:wrap;margin:12px 0}
+#body label{display:block;font-weight:600;color:#2a4656;margin:12px 0 5px}
+#body input,#body select{font:inherit;background:white;border:1px solid #bdcfd9;height:37px;border-radius:7px;width:100%;padding:5px 8px}
+#body input:focus,#body select:focus{outline:2px solid #19887e}
+#body .tag,.badge{font-weight:600;color:#0c6b62;letter-spacing:.03em;font-size:12px}
+dialog{width:min(480px,92vw);border:none;box-shadow:0 8px 44px #203b5540;border-radius:14px;padding:22px;color:#1a3446;overflow:auto}
+dialog::backdrop{background:#223e5270}
+dialog h2{margin:7px 0}
+dialog blockquote{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32vh;overflow:auto;margin:16px 0;padding:14px;background:#f2f6f7;border-left:3px solid #167b70;user-select:text}
+dialog .actions{justify-content:flex-end}
+@media(max-width:919px){#panel{width:100%}}

@@ -1,0 +1,28 @@
+{
+  "name": "pagehand",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "给 Agent 用的浏览器之手：常驻守护进程 + 瘦 CLI + 持久登录态",
+  "type": "module",
+  "bin": {
+    "ph": "./bin/ph.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  },
+  "devDependencies": {
+    "electron": "45.2.3"
+  },
+  "scripts": {
+    "prepare:electron": "node tools/prepare-electron.mjs",
+    "package:win": "node tools/package-win.mjs",
+    "check:offline": "node tools/check-offline.mjs",
+    "check:window": "node tools/check-window.mjs",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
+    "bench": "node tools/bench.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

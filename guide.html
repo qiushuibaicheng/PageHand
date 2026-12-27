@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>PageHand 1.0 · 跟着查一张工单</title>
+<style>
+:root{color-scheme:light;--ink:#103c36;--muted:#496761;--green:#046858;--line:#d7e8e3;--mint:#eaf8f2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:82px}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+main,header,footer{width:min(1040px,90%);margin:auto}
+h1,h2,h3,p,ol,figure,blockquote,dl,dd{margin:0}
+svg{display:block;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+a{color:var(--green);text-underline-offset:4px;text-decoration-color:#96c3b7}
+a:hover{color:#0c4036;text-decoration-color:currentColor}
+button,summary{cursor:pointer}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #1c9580;outline-offset:4px}
+b,strong{color:var(--ink);font-weight:650}
+.top{position:sticky;top:0;z-index:5;background:#fffffff7;border-bottom:1px solid var(--line)}
+header,.brand,nav,button,.prompt,.tag,.check,.choice,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px}
+header{min-height:68px}
+.brand{gap:10px;font-size:21px;font-weight:700;letter-spacing:-.5px}
+.brand svg{height:32px;width:32px;background:var(--green);color:white;border-radius:10px;padding:4px;stroke-width:2.6}
+.brand span{font-size:13px;font-weight:500;letter-spacing:.03em;color:var(--muted);border-left:1px solid var(--line);margin-left:6px;padding-left:14px}
+nav{gap:clamp(16px,3vw,36px);font-size:14px}
+nav a{text-decoration:none;color:var(--muted);padding:8px 0}
+nav a:hover{text-decoration:underline}
+section{padding-block:clamp(36px,5.5vw,66px)}
+section+section{border-top:1px solid var(--line)}
+.hero,.lesson{display:grid;align-items:center;gap:clamp(30px,5vw,70px);grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}
+.tag{gap:12px;color:var(--green);font-size:14px;font-weight:650;letter-spacing:.04em}
+.tag span{letter-spacing:.1em;font:700 13px/1.2 Consolas,monospace;color:var(--green)}
+.tag:before{content:"";height:2px;width:23px;background:#47ad92;order:1}
+.tag em{order:2;font-style:normal}
+h1,h2{letter-spacing:-.035em;line-height:1.35}
+h1{font-size:clamp(34px,4vw,48px);margin:12px 0 18px}
+h2{font-size:clamp(26px,3.1vw,34px);margin:10px 0 16px}
+p,dd{color:var(--muted)}
+p+p{margin-top:8px}
+.prompt{margin:17px 0;gap:16px;justify-content:space-between;border-radius:13px;background:var(--mint);padding:15px 17px 15px 19px;line-height:1.65;font-size:15px}
+blockquote{user-select:all;text-wrap:balance}
+button{flex:none;gap:6px;justify-content:center;color:#fff;line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;min-height:40px;padding:8px 14px;border:0;background:var(--green);border-radius:9px}
+button svg{width:16px;height:16px}
+button:hover{background:#045445}
+button:active{transform:translateY(1px)}
+.hint{font-size:14px;line-height:1.7}
+.scene{position:relative;display:grid;place-items:center;min-height:330px;isolation:isolate}
+.scene:before,.scene:after{content:"";position:absolute;inset:5% -4%;z-index:-2;border-radius:50%;background:radial-gradient(ellipse,#b2efdb 0%,#e4f9ee 50%,transparent 71%)}
+.scene:after{z-index:-1;inset:6% 4%;border-radius:70px;background:radial-gradient(#64b49a75 1px,transparent 1.5px) 0 0/15px 15px;transform:rotate(6deg)}
+.ticket{position:relative;width:min(80%,285px);background:#fff;border:1px solid #aad7cb;box-shadow:0 15px 36px #11544420,5px 7px 0 #c0ebdd,6px 8px 0 #a4d8c9;border-radius:18px;transform:rotate(-4deg)}
+.ticket .slip,.ticket .stamp{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ticket .slip{padding:16px 22px;border-bottom:1px dashed #b7d6cf;font-size:13px;color:var(--muted)}
+.slip i{height:18px;width:55px;background:repeating-linear-gradient(90deg,#548d80 0 2px,transparent 2px 4px,#548d80 4px 5px,transparent 5px 7px,#548d80 7px 10px,transparent 10px 12px)}
+.ticket .number{padding:22px 24px 2px;font:700 48px/1.1 Consolas,monospace;letter-spacing:-.05em}
+.number small{color:#70b59f;font-weight:400;font-size:.68em}
+.ticket .stamp{padding:6px 24px 28px;font-weight:650;font-size:18px}
+.stamp span{font-size:13px;color:#805020;background:#fff3d8;border-radius:16px;padding:3px 12px}
+.tick{position:absolute;top:-32px;right:-24px;color:white;background:linear-gradient(140deg,#48d9a4,#008169);border:4px solid white;border-radius:50%;padding:12px;width:66px;height:66px;box-shadow:0 6px 18px #117f6330;stroke-width:3}
+.pointer{position:absolute;bottom:-32px;left:-18px;fill:#134a41;color:white;width:50px;stroke-width:2}
+.lesson{align-items:start;grid-template-columns:minmax(290px,1fr) minmax(0,1.4fr)}
+.check{margin-top:20px;gap:13px;font-size:15px;line-height:1.6}
+.check svg{width:32px;height:32px;color:var(--green);background:#dff6ed;padding:6px;border-radius:50%;stroke-width:2.3}
+.check b{font-size:18px;letter-spacing:.02em;display:block}
+.check span{color:var(--muted);font-size:13px;display:block}
+.steps{list-style:none;padding:0;counter-reset:steps}
+.steps li{position:relative;padding:0 0 20px 43px;counter-increment:steps}
+.steps li:before{content:counter(steps);position:absolute;left:0;top:0;border-radius:50%;font-size:14px;font-weight:650;color:var(--green);background:var(--mint);border:1px solid #c5e2d9;width:28px;text-align:center;line-height:28px}
+.steps li:not(:last-child):after{content:"";position:absolute;left:14px;top:34px;bottom:4px;border-left:1px solid #cbe5dc}
+.steps li:last-child{padding-bottom:0}
+.steps h3{font-size:17px;line-height:1.7;margin-bottom:3px}
+.steps p{font-size:15px}
+#handoff .prompt{margin-bottom:0}
+.choice{align-items:flex-start;gap:16px;color:var(--muted);font-size:15px}
+.choice+.choice{margin-top:16px}
+.choice svg{width:38px;height:38px;border-radius:11px;padding:9px;color:var(--green);background:var(--mint);margin-top:2px}
+.choice strong{display:block;font-size:16px;line-height:1.5;margin-bottom:3px}
+details{font-size:14px;color:var(--muted);margin-top:13px}
+summary{font-weight:600;color:var(--green);width:fit-content;padding-block:4px}
+details p{margin:6px 0;max-width:52em}
+aside{border-top:1px solid var(--line);padding:30px 0 15px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,5vw,70px)}
+aside h2{font-size:18px;letter-spacing:0;margin:0 0 10px}
+aside p,footer{font-size:14px}
+footer{color:var(--muted);font-size:13px;line-height:1.6;padding:20px 0 32px}
+@media(max-width:880px){
+  .hero,.lesson{gap:34px;grid-template-columns:minmax(0,1.25fr) minmax(250px,1fr)}
+  .ticket .stamp{padding-inline:18px;font-size:16px}
+  .stamp span{padding-inline:8px}
+  .ticket{width:88%}
+  .lesson{grid-template-columns:minmax(245px,1fr) minmax(0,1.5fr)}
+  .prompt{padding:14px;font-size:14px;gap:10px}
+  button{padding-inline:12px}
+}
+@media(max-width:740px){
+  html{scroll-padding-top:66px}
+  header{min-height:56px}
+  .brand{font-size:18px;gap:7px}
+  .brand svg{width:28px;height:28px;border-radius:8px}
+  .brand span,button svg{display:none}
+  nav{gap:15px;font-size:13px}
+  main,header,footer{max-width:570px}
+  .hero,.lesson,aside{grid-template-columns:minmax(0,1fr);gap:24px}
+  section{padding-block:34px}
+  h1{font-size:clamp(27px,7.4vw,36px);margin:7px 0 13px}
+  h2{margin:6px 0 12px}
+  body{font-size:15px}
+  .scene{display:block;min-height:auto}
+  .scene:before,.scene:after,.ticket .slip i,.ticket svg,.number small{display:none}
+  .ticket{transform:none;box-shadow:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;border-radius:12px;padding:10px 16px;width:100%}
+  .ticket .slip,.ticket .number,.ticket .stamp{padding:0}
+  .ticket .slip{border:0;flex-basis:100%}
+  .ticket .number{font-size:18px}
+  .ticket .stamp{flex:1;flex-wrap:wrap;font-size:16px}
+  .ticket .stamp span{font-size:12px}
+  .check{margin-top:13px}
+  .steps li{padding-left:40px}
+  .choice{gap:12px}
+  .prompt{margin-bottom:12px}
+}
+@media(max-width:365px){nav{gap:12px;font-size:12px}.brand{font-size:16px}.brand svg{width:24px;height:24px}.prompt{flex-direction:column;align-items:stretch}}
+@media print{
+  .top{position:static}
+  body{font-size:11pt}
+  header{min-height:auto;padding:10px 0}
+  section{padding-block:18px}
+  .hero,.lesson{gap:24px;grid-template-columns:1fr 1fr}
+  .scene{min-height:0}
+  h1,h2{font-size:19pt}
+  nav,button,footer a,details:not([open]){display:none}
+  section,aside{break-inside:avoid}
+  .ticket{transform:none;box-shadow:none}
+}
+</style>
+</head>
+<body id="top">
+<div class="top">
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19V5h7a5 5 0 0 1 0 10h-3m0-4h3"/></svg>PageHand<span>1.0　离线教程</span></div>
+    <nav aria-label="练习目录"><a href="#start">查工单</a><a href="#teach">教 AI</a><a href="#handoff">接手</a></nav>
+  </header>
+</div>
+<main>
+  <section class="hero" id="start" aria-labelledby="first">
+    <div>
+      <div class="tag"><span>01</span><em>第一次使用</em></div>
+      <h1 id="first">让 AI 查一张工单</h1>
+      <p>完整解压 Windows 离线包，双击 <b>PageHand.exe</b>。在欢迎页点<b>「打开工单练习」</b>，这里用的都是虚构数据。</p>
+      <p>如有「交给 AI」按钮，先点它。把这句话发给已启用 PageHand 的 <b>AI 对话</b>。</p>
+      <div class="prompt">
+        <blockquote>用 PageHand 在当前页查 1001 号工单的事项和进度。</blockquote>
+        <button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">复制</span></button>
+      </div>
+      <p class="hint">对照网页上的编号、事项和状态。没接入 AI 也能先<a href="#teach">练习示范和复用</a>。</p>
+      <details><summary>AI 找不到这个窗口？</summary>
+        <p>先检查 AI 工具的 skills 目录。若还没安装，放入含 SKILL.md 和 PageHand.exe 的整个 pagehand 文件夹，重新加载技能或新建对话。让 AI 使用同一台电脑上的默认身份。再次双击 PageHand 只会唤回原窗口。</p>
+      </details>
+    </div>
+    <figure class="scene" aria-label="工单练习预期结果">
+      <div class="ticket">
+        <div class="slip">练习回执 · 请对照网页<i aria-hidden="true"></i></div>
+        <div class="number"><small>#</small>1001</div>
+        <div class="stamp">显示器更换<span>处理中</span></div>
+        <svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+        <svg class="pointer" aria-hidden="true" viewBox="0 0 44 55"><path d="M3 4 39 22 24 26 34 43 24 49 14 32 6 44Z"/></svg>
+      </div>
+    </figure>
+  </section>
+  <section class="lesson" id="teach" aria-labelledby="again">
+    <div>
+      <div class="tag"><span>02</span><em>重复的事</em></div>
+      <h2 id="again">教一次，换个号再查</h2>
+      <p>留在刚才的「工单查询」页。用 1001 示范一次，再换成 1002，看看它能否查到另一张工单。</p>
+      <div class="check">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+        <div><span>复用成功时，结果会变成</span><b>1002 · 打印机安装 · 已完成</b></div>
+      </div>
+    </div>
+    <div>
+      <ol class="steps">
+        <li><h3>先清空工单号，再点「教 AI」</h3><p>在网页里输入 <b>1001</b>，点「查询」。等结果出现，确认编号和事项。</p></li>
+        <li><h3>点「完成」保存</h3><p>想给示范起名或选取结果区域？在完成前点「检查步骤」，设置好再点「保存示范」。</p></li>
+        <li><h3>点「再用一次」</h3><p>在面板里填 <b>1002</b>，核对步骤后点「确认并执行一次」。保存提示消失了，就去「更多 → 我的示范」找回。</p></li>
+      </ol>
+      <details><summary>下次可以直接让 AI 做吗？</summary>
+        <p>在同一身份下打开工单练习页。如果有「交给 AI」按钮，先点它。然后告诉 AI「请用 PageHand 预览刚才的工单查询示范，确认是这张练习页后，换成 1003 查一次。」应看到「1003 · 门禁申请 · 待处理」。</p>
+        <p>如果示范标着「需人工」，请先完成登录等步骤，再只示范输入和查询。示范中的输入值需要重新填写。</p>
+      </details>
+    </div>
+  </section>
+  <section class="lesson" id="handoff" aria-labelledby="watch">
+    <div>
+      <div class="tag"><span>03</span><em>一起操作</em></div>
+      <h2 id="watch">看进度，随时接手</h2>
+      <p>点浏览器的后退箭头回到欢迎页，展开<b>「更多离线练习」</b>，点<b>「查看任务进度」</b>。如有「交给 AI」先点它，再把这句话发给 AI。</p>
+      <div class="prompt">
+        <blockquote>用 PageHand 在当前东区工单台查 1002，查看处理记录，再生成本地摘要。让我在窗口里看到进度。</blockquote>
+        <button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">复制</span></button>
+      </div>
+    </div>
+    <div>
+      <div class="choice">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9v6m5-6v6"/></svg>
+        <div><strong>想看清每一步</strong>任务运行时点窗口顶部的进度，查看正在做什么。点「暂停」后等当前动作停稳，点「继续」可接着跑。</div>
+      </div>
+      <div class="choice">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 5-3 7-7 7-3 0-4-1-6-4l-4-6c-1-2 1-3 3-1l2 2"/></svg>
+        <div><strong>想自己做一步</strong>查询时点「我来操作」。等工单信息出现，如果还没查记录，就自己点「查看处理记录」。接手会中断后续步骤，已发出的请求仍可能返回。</div>
+      </div>
+      <div class="choice">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+        <div><strong>点「交给 AI」，再回对话说「继续」</strong>告诉 AI「先核对我做过的步骤，只完成剩下的，别重复查询。」东区是另一套练习数据，摘要应显示「待处理，等待指派」。</div>
+      </div>
+    </div>
+  </section>
+  <aside aria-label="实际使用提醒">
+    <div>
+      <h2>用在真实业务前</h2>
+      <p>默认全信任会跳过所有网站的服务器证书核验，仅限隔离内网。登录、验证码和重要确认请亲自处理。避免在示范里放入敏感信息。</p>
+      <p>操作摘要默认明文保存在本机，可在「更多 → 操作时间线」查看或暂停记录。</p>
+    </div>
+    <div>
+      <h2>想把查询交给同事？</h2>
+      <p>「我的示范」留在当前身份下。要分享可重复的只读查询，用「更多 → 知识库 → 从示范创建」，核对并保存后点「导出分享文件」。同事导入后需要自己登录、核对和启用。别分享整个用户目录或登录状态。</p>
+      <details><summary>已有独立的业务知识库怎么办？</summary>
+        <p>让 AI 先查业务知识库里的入口、字段和改版说明，再用 PageHand 核对当前页面并操作。外部资料不会自动导入 PageHand。</p>
+      </details>
+    </div>
+  </aside>
+</main>
+<footer><span>PageHand 1.0　·　练习页使用本地虚构数据</span><a href="#top">回到开头 ↑</a></footer>
+<script>
+for (const button of document.querySelectorAll('.prompt button')) {
+  button.hidden = false;
+  const message = button.previousElementSibling;
+  const label = button.querySelector('span');
+  let timer;
+  button.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(message.textContent);
+      label.textContent = '已复制';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(message);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      label.textContent = '按 Ctrl+C';
+    }
+    timer = setTimeout(() => { label.textContent = '复制'; }, 2600);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,5 +1,10 @@
 # 使用 PageHand 时怎样保护本地数据
 
+> [!WARNING]
+> **1.0.0 默认开启全信任，仅限隔离内网。** 该模式会跳过所有可达站点的服务器证书和主机名核验，也允许混合内容。地址栏的「内网全信任」表示当前设置，不能证明当前站点可信。
+>
+> 访问公网前，先保存工作并退出当前身份，在实际运行目录的 [scripts/network.json](scripts/network.json) 中把 `fullTrust` 设为 `false` 后重启。两种模式的登录状态分开保存。详见[内网连接](references/browser.md#内网连接)。
+
 ## 第一次连接真实系统前
 
 1. 先用仓库的虚构工单页验证操作。在单位允许的设备和业务范围内，使用权限足够完成任务的专用账号。登录、验证码和二次验证由本人在浏览器中处理。不要把口令交给模型。
@@ -13,7 +18,8 @@
 
 | 位置或材料 | 主要风险 |
 | --- | --- |
-| `profiles/<身份>/electron/session-cookies.json` | [Electron 引擎](src/engine-electron.mjs)会以**明文**备份会话 Cookie 用于恢复登录。持有者可能取得账号访问权限 |
+| `profiles/<身份>/electron/` | [Electron 引擎](scripts/src/engine-electron.mjs)会将会话 Cookie **明文**写入 `intranet-cookies.json` 或 `session-cookies.json`，也可能保留相应的备份。持有者可能取得账号访问权限 |
+| `profiles/<身份>/context/history.json` | 操作时间线默认在本机明文保留最近 7 天内至多 400 条摘要。可能包含主机名、字段标签和选项。可在「更多 → 操作时间线」暂停或清空 |
 | `profiles/` 的其余内容 | 浏览器存储、录制示范、批次结果和经验可能暴露内网地址、操作与业务信息 |
 | `runtime/` | 进程连接资料、令牌和日志。默认引擎通过本机回环地址接收带令牌的控制请求 |
 | 截图、下载、CSV、诊断、命令行输出 | 可能包含单号、个人信息、内部 URL、文件名和网页正文。提交 Issue 或发给外部模型前先脱敏 |

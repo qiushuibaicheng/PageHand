@@ -1,8 +1,9 @@
-# Local dependencies and generated skill / portable distribution
+# Dependencies, local builds and the Windows launcher
 node_modules/
-/skill/pagehand/scripts/
-/skill/pagehand/tools/
-/.tmp/
+.tmp/
+/dist/
+/.pagehand-build-*/
+/PageHand.exe
 *.zip
 
 # PageHand state, local reports and secrets

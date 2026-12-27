@@ -1,0 +1,60 @@
+/* Keep the 86px browser chrome stable as a task starts or pauses. */
+header{background:#e8f0ef;color:#365450;padding:6px 12px 0;gap:7px}
+#tabs{flex:0 1 auto;min-width:74px}
+#brand{background:#096c5e;border-radius:7px}
+.tab[aria-selected=true]{color:#142f2c}
+nav{gap:5px;border-color:#dce6e4}
+#address{background:#f1f5f5;color:#5b716f;margin:0 4px 0 6px;min-width:0;gap:8px}
+#address input{font-size:14px;color:#213e3a}
+#address>svg{flex:none}
+#full-trust{color:#805011;background:#ffebc7;font-weight:500}
+#record,#more{display:flex;align-items:center;justify-content:center;height:32px;gap:6px}
+#record{font:600 13px "Microsoft YaHei UI",sans-serif;color:#086658;background:#dff3ec;width:auto;min-width:82px;padding:0 13px}
+#record:hover,#more[aria-expanded=true]{background:#ccebe1;color:#095748}
+#record svg{width:17px;height:17px}
+#record[aria-pressed=true]{background:#a82e43;color:white}
+#record[aria-pressed=true] svg{width:9px;height:9px;background:white;border-radius:2px}
+#more{width:32px;position:relative}
+#more.attention:after{position:absolute;content:"";width:6px;height:6px;background:#cc7614;border-radius:50%;top:2px;right:1px}
+#tools{flex:none;max-width:calc(100% - 142px);margin:0 0 5px auto;min-width:0;display:flex;align-items:center;gap:5px}
+#tools button{display:block;flex:none;font:500 12px "Microsoft YaHei UI",sans-serif;color:#11665c;background:#ffffffc9;width:auto;height:27px;padding:0 10px;white-space:nowrap;border-radius:7px}
+#tools button:hover{background:#fff;box-shadow:0 0 0 1px #0972654d}
+#tools #resume,#tools #quick-takeover{background:#096b60;color:#fff}
+#tools #resume:hover,#tools #quick-takeover:hover{background:#07554e}
+#tools #notice,#tools #progress{flex:0 1 auto;min-width:0;max-width:min(35vw,420px);overflow:hidden;text-overflow:ellipsis;background:#d4ebe5;color:#09564e;margin:0}
+#tools #progress.live:not(.warn){color:#124d85;background:#d9eafa}
+#tools #progress::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px}
+#tools #progress.warn,#tools #notice.warn{background:#fff1d9;color:#844510}
+#tools #cancel{color:#a33344}
+#panel{background:#f6f9f9;color:#35504e;--ink:#12332f}
+#panel .heading{border-color:#dfeae8;background:#fffffffa}
+#options{padding:12px 14px 20px;max-width:570px;margin:auto}
+#options button{display:flex;align-items:center;justify-content:start;gap:13px;padding:0 14px;margin:4px 0;height:48px;width:100%;color:#213e3a;background:white;border:1px solid #e1eae9;border-radius:10px;font:500 14px "Microsoft YaHei UI",sans-serif}
+#options button:enabled:hover{background:#e8f6f2;border-color:#bcdfd6}
+#options button svg{color:#167466;stroke-width:1.65}
+#options button::after{content:"";margin-left:auto;border:solid #76938e;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);width:6px;height:6px}
+#options .identity{display:flex;align-items:center;gap:9px;color:#59716d;margin:22px 6px 0}
+#options #profile{display:inline;color:#244740;font-weight:600;margin:0;overflow-wrap:anywhere;white-space:normal;max-width:70%;font-size:13px}
+#privacy{margin:8px 6px;color:#607973;font-size:12px;line-height:1.7}
+#body details{margin:12px 0}
+#body summary{color:#146c60;cursor:pointer;font-weight:600;padding:5px 0}
+#body summary:focus-visible{outline:2px solid #19887e}
+#body .replay-site{font-size:12px;overflow-wrap:anywhere;color:#59716d;margin-top:6px}
+#body .outline{background:#e7f5f0;color:#125e50;padding:12px 14px;border-radius:10px;margin:10px 0 16px;line-height:1.65}
+#body .outline.manual{background:#fff3e0;color:#884614}
+#body .outline strong{display:block;font-size:15px}
+#body .outline .path{margin-top:4px}
+#body button:disabled{cursor:default}
+#body .path{user-select:text}
+@media(max-width:760px){
+  #brand,#address>svg{display:none}
+  header{gap:4px;padding-inline:7px}
+  #tools{gap:3px}
+  #tools button{padding:0 7px}
+  #tools #progress,#tools #notice{max-width:36vw}
+  #address{padding-left:5px;gap:5px;margin-inline:0}
+  #address input{font-size:13px}
+  nav{padding-inline:6px;gap:2px}
+  #full-trust,#pinned{padding:2px 5px;font-size:11px}
+  #record{padding-inline:9px;min-width:68px}
+}
